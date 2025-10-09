@@ -12,6 +12,7 @@ public class VendingMachine {
         this.productList = productList;
     }
 
+
     public double getBalance() {
         return balance;
     }
