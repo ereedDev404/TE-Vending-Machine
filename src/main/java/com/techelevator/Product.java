@@ -29,6 +29,17 @@ public class Product {
         return price;
     }
 
+    public boolean decreaseQuantity(){
+       boolean returnValue = true;
+        if (quantity == 0){
+            returnValue = false;
+       } else {
+            quantity = quantity - 1;
+        }
+        return returnValue;
+    }
+
+
     // Method to override
     public void dispenseMessage() {
         System.out.println("Enjoy");
