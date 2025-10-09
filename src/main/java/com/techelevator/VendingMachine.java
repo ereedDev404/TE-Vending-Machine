@@ -41,16 +41,13 @@ public class VendingMachine {
         return getBalance();
     }
 
-    /*
-    THIS METHOD IS NOT COMPLETE
-     */
     public String dispense(String accessCode) {
         for (Product input : productList) {
             if (accessCode.equals(input.getAccessCode())) {
                 if (input.getQuantity() == 0) {
                     return "This item is sold out!";
                 }
-                //need method in product to decrease quantity by 1
+                input.decreaseQuantity();
                 balance -= input.getPrice();
                 input.dispenseMessage();
                 return input.getName() + "|" + input.getPrice() + "\n" + "Current Balance: " + getBalance();
@@ -67,8 +64,12 @@ public class VendingMachine {
             cents %= 25;
             output[1] = cents / 10;
             cents %= 10;
+            output[2] = cents / 5;
+            cents %= 5;
+            output[3] = cents;
+            return "Quarters: " + output[0] + "|Dimes: " + output[1] + "|Nickels: " + output[2] + "|Pennies: " + output[3];
         } else {
-
+            return "Balance is negative, please add more money.";
         }
     }
 }
