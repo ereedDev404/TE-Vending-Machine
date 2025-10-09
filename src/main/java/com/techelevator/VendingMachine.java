@@ -35,5 +35,39 @@ public class VendingMachine {
         return output;
     }
 
+    public double feedMoney(double moneyInserted) {
+        balance += moneyInserted;
+        return getBalance();
+    }
 
+    /*
+    THIS METHOD IS NOT COMPLETE
+     */
+    public String dispense(String accessCode) {
+        for (Product input : productList) {
+            if (accessCode.equals(input.getAccessCode())) {
+                if (input.getQuantity() == 0) {
+                    return "This item is sold out!";
+                }
+                //need method in product to decrease quantity by 1
+                balance -= input.getPrice();
+                input.dispenseMessage();
+                return input.getName() + "|" + input.getPrice() + "\n" + "Current Balance: " + getBalance();
+            }
+        }
+        return "This is not a valid code!";
+    }
+
+    public String giveChange() {
+        int[] output = new int[4];
+        int cents = (int) balance*100;
+        if (cents >= 0) {
+            output[0] = cents / 25;
+            cents %= 25;
+            output[1] = cents / 10;
+            cents %= 10;
+        } else {
+
+        }
+    }
 }
