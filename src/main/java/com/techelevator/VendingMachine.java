@@ -20,9 +20,20 @@ public class VendingMachine {
         return productList;
     }
 
-    public void displayList() {
+    public String displayList() {
+        String tempQuantity;
+        String output = "";
         for (Product input : productList) {
-            System.out.println();
+            if (input.getQuantity() == 0) {
+                tempQuantity = "SOLD OUT";
+            } else {
+                tempQuantity = "" + input.getQuantity();
+            }
+            //System.out.println(input.getAccessCode() + "|" + input.getName() + "|" + input.getPrice() + "|" + tempQuantity);
+            output += input.getAccessCode() + "|" + input.getName() + "|" + input.getPrice() + "|" + tempQuantity + "\n";
         }
+        return output;
     }
+
+
 }
