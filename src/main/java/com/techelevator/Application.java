@@ -41,6 +41,56 @@ public class Application {
         }
         VendingMachine vm = new VendingMachine(0, productList);
 
+        Scanner scanner = new Scanner(System.in);
+        System.out.println("Hello, Welcome to the Vending Machine!");
+        while (1 == 1) {
+            System.out.println("Please make a selection:");
+            System.out.println("(1) Display Vending Machine Items");
+            System.out.println("(2) Purchase");
+            System.out.println("(3) Exit");
+            String userInput = scanner.nextLine();
+            if (userInput.equals("1")) {
+                System.out.println(vm.displayList());
+            } else if (userInput.equals("2")) {
+                while (1 == 1){
+
+                    System.out.println("Please make a selection:");
+                    System.out.println("Current Balance:" + vm.getBalance());
+                    System.out.println("(1) Feed Money");
+                    System.out.println("(2) Select Product");
+                    System.out.println("(3) Finish Transaction");
+                    String userInput2 = scanner.nextLine();
+                    if (userInput2.equals("1")){
+                        System.out.println("Please insert money.");
+                        vm.feedMoney(Double.parseDouble(scanner.nextLine()));
+                        // UPDATE LATER
+                    } else if (userInput2.equals("2")){
+                        String i = "";
+                        do {
+                            System.out.println(vm.displayList());
+                            System.out.println("Please enter product code:");
+                            i = vm.dispense(scanner.nextLine());
+                            System.out.println(i);
+                        } while (i.equals("This item is sold out!") || i.equals("This is not a valid code!"));
+                    } else if (userInput2.equals("3")){
+                       String change = vm.giveChange();
+                        System.out.println(change);
+                        if (!change.equals("Balance is negative, please add more money.")){
+                            break;
+                        }
+                    }
+                }
+            } else if (userInput.equals("3")) {
+                break;
+            } else if (userInput.equals("4")){
+
+            } else {
+                System.out.println("Invalid input!");
+            }
+        }
+
+
+
         //display main menu loop
             //(1) Display items
             //(2) Purchase
