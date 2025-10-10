@@ -67,7 +67,8 @@ public class VendingMachine {
             output[2] = cents / 5;
             cents %= 5;
             output[3] = cents;
-            return "Quarters: " + output[0] + "|Dimes: " + output[1] + "|Nickels: " + output[2] + "|Pennies: " + output[3];
+            return "Quarters: " + output[0] + "|Dimes: " + output[1] +
+                    "|Nickels: " + output[2] + "|Pennies: " + output[3];
         } else {
             return "Balance is negative, please add more money.";
         }
