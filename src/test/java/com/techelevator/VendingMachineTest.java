@@ -29,7 +29,7 @@ public class VendingMachineTest {
 
 @Test
     public void give_change_happy_path(){
-        VendingMachine vm = new VendingMachine(2.15, productList);
+        VendingMachine vm = new VendingMachine(2.16, productList);
     String actual = vm.giveChange();
     assertEquals("Quarters: 8|Dimes: 1|Nickels: 1|Pennies: 1", actual);
 }
@@ -38,16 +38,23 @@ public class VendingMachineTest {
     public void zero_balance_give_change(){
         VendingMachine vm = new VendingMachine(0, productList);
         String actual = vm.giveChange();
-        assertEquals("Balance is negative, please add more money.", actual);
+        assertEquals("Balance is zero, no change is owed.", actual);
     }
 
     @Test
     public void dispense_happy_path(){
         List<Product> productList = new ArrayList<>();
+        Product chip1 = new Product("chip1", 1.50, "A1", "Chip");
+        Product chip2 = new Product("chip2", 2.50, "A2", "Chip");
+        Product chip3 = new Product("chip3", 3.50, "A3", "Chip");
+        productList.add(chip1);
+        productList.add(chip2);
+        productList.add(chip3);
         VendingMachine vm = new VendingMachine(2.00, productList);
-        String accessCode = "A1";
+        String accessCode = "A2";
         String actual = vm.dispense(accessCode);
-        assertEquals("This is not a valid code!", actual);
+        assertEquals("chip2|2.5\nCurrent Balance: -0.5" , actual);
+        //input.getName() + "|" + input.getPrice() + "\n" + "Current Balance: " + getBalance()
 
 
 

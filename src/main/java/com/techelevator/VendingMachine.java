@@ -58,7 +58,7 @@ public class VendingMachine {
 
     public String giveChange() {
         int[] output = new int[4];
-        int cents = (int) balance*100;
+        int cents = (int) (balance*100);
         if (cents > 0) {
             output[0] = cents / 25;
             cents %= 25;
@@ -67,6 +67,7 @@ public class VendingMachine {
             output[2] = cents / 5;
             cents %= 5;
             output[3] = cents;
+            balance = 0;
             return "Quarters: " + output[0] + "|Dimes: " + output[1] +
                     "|Nickels: " + output[2] + "|Pennies: " + output[3];
         } else if (cents == 0){

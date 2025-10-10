@@ -2,15 +2,21 @@ package com.techelevator;
 
 public class Product {
     private String name;
+    private String type;
     private double price;
     private int quantity;
     private String accessCode;
 
-    public Product(String name, double price, String accessCode) {
+    public Product(String name, double price, String accessCode, String type) {
         this.name = name;
         this.price = price;
         this.accessCode = accessCode;
+        this.type = type;
         quantity = 5;
+    }
+
+    public String getType() {
+        return type;
     }
 
     public String getAccessCode() {

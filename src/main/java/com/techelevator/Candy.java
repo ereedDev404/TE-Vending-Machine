@@ -1,8 +1,8 @@
 package com.techelevator;
 
 public class Candy extends Product{
-    public Candy(String name, double price, String accessCode) {
-        super(name, price,accessCode);
+    public Candy(String name, double price, String accessCode, String type) {
+        super(name, price,accessCode, type);
     }
 
 
