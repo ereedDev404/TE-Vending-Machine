@@ -18,9 +18,10 @@ public class VendingMachineTest {
     String name;
     double price;
     String accessCode;
+    String type;
 
     private VendingMachine sut = new VendingMachine(balance, productList);
-    private Product sut2 = new Product(name, price, accessCode);
+    private Product sut2 = new Product(name, price, accessCode, type);
 
     @BeforeEach
     public void setup(){

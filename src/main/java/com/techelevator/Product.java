@@ -48,6 +48,16 @@ public class Product {
 
     // Method to override
     public void dispenseMessage() {
-        System.out.println("Enjoy");
+        if (type.equals("Chip")) {
+            System.out.println("Crunch Crunch, Yum!");
+        } else if (type.equals("Beverage")) {
+            System.out.println("Glug Glug, Yum!");
+        } else if (type.equals("Candy")) {
+            System.out.println("Munch Munch, Yum!");
+        } else if (type.equals("Gum")) {
+            System.out.println("Chew Chew, Yum!");
+        } else {
+            System.out.println("Enjoy");
+        }
     }
 }
