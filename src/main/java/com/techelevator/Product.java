@@ -1,15 +1,17 @@
 package com.techelevator;
 
+import java.math.BigDecimal;
+
 public class Product {
     private String name;
     private String type;
-    private double price;
+    private BigDecimal price;
     private int quantity;
     private String accessCode;
 
-    public Product(String name, double price, String accessCode, String type) {
+    public Product(String name, String price, String accessCode, String type) {
         this.name = name;
-        this.price = price;
+        this.price = new BigDecimal(price);
         this.accessCode = accessCode;
         this.type = type;
         quantity = 5;
@@ -31,7 +33,7 @@ public class Product {
         return name;
     }
 
-    public double getPrice() {
+    public BigDecimal getPrice() {
         return price;
     }
 

@@ -4,22 +4,23 @@ import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.PrintWriter;
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
 public class VendingMachine {
-    private double balance;
+    private BigDecimal balance;
     private List<Product> productList = new ArrayList<>();
 
-    public VendingMachine(double balance, List<Product> productList) {
-        this.balance = balance;
+    public VendingMachine(String balance, List<Product> productList) {
+        this.balance = new BigDecimal(balance);
         this.productList = productList;
     }
 
 
-    public double getBalance() {
+    public BigDecimal getBalance() {
         return balance;
     }
 
@@ -42,9 +43,10 @@ public class VendingMachine {
         return output;
     }
 
-    public double feedMoney(double moneyInserted) {
-        balance += moneyInserted;
-        appendLog("FEED MONEY:", moneyInserted, balance);
+    public BigDecimal feedMoney(double moneyInserted) {
+        BigDecimal input = new BigDecimal(moneyInserted);
+        balance = balance.add(input);
+        appendLog("FEED MONEY:", input, balance);
         return getBalance();
     }
 
@@ -55,7 +57,7 @@ public class VendingMachine {
                     return "This item is sold out!";
                 }
                 input.decreaseQuantity();
-                balance -= input.getPrice();
+                balance = balance.subtract(input.getPrice());
                 input.dispenseMessage();
                 appendLog(input.getName() + " " + input.getAccessCode(), input.getPrice(), balance);
                 return input.getName() + "|" + input.getPrice() + "\n" + "Current Balance: " + getBalance();
@@ -66,9 +68,9 @@ public class VendingMachine {
 
     public String giveChange() {
         int[] output = new int[4];
-        int cents = (int) (balance*100);
+        int cents = (balance.multiply(BigDecimal.valueOf(100)).intValue());
         if (cents > 0) {
-            appendLog("GIVE CHANGE:", balance, 0);
+            appendLog("GIVE CHANGE:", balance, BigDecimal.valueOf(0));
             output[0] = cents / 25;
             cents %= 25;
             output[1] = cents / 10;
@@ -76,7 +78,7 @@ public class VendingMachine {
             output[2] = cents / 5;
             cents %= 5;
             output[3] = cents;
-            balance = 0;
+            balance = BigDecimal.valueOf(0);
             return "Quarters: " + output[0] + "|Dimes: " + output[1] +
                     "|Nickels: " + output[2] + "|Pennies: " + output[3];
         } else if (cents == 0){
@@ -86,7 +88,7 @@ public class VendingMachine {
         }
     }
 
-    public String appendLog(String message, double inputMoney, double outputMoney) {
+    public String appendLog(String message, BigDecimal inputMoney, BigDecimal outputMoney) {
         File logFile = new File("Log.txt");
         try (
                 FileOutputStream fileOutStream = new FileOutputStream(logFile, true);

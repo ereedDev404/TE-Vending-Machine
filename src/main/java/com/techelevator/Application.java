@@ -1,6 +1,7 @@
 package com.techelevator;
 
 import java.io.*;
+import java.math.BigDecimal;
 import java.sql.SQLOutput;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -33,13 +34,13 @@ public class Application {
         try (Scanner input = new Scanner(inputFile)) {
             while (input.hasNextLine()) {
                 String[] inputArray = input.nextLine().split("\\|");
-                Product temp = new Product(inputArray[1], Double.parseDouble(inputArray[2]), inputArray[0], inputArray[3]);
+                Product temp = new Product(inputArray[1], inputArray[2], inputArray[0], inputArray[3]);
                 productList.add(temp);
             }
         } catch (FileNotFoundException e) {
             System.out.println("File not found!");
         }
-        VendingMachine vm = new VendingMachine(0, productList);
+        VendingMachine vm = new VendingMachine("0", productList);
 
         Scanner scanner = new Scanner(System.in);
         System.out.println("Hello, Welcome to the Vending Machine!");
@@ -93,11 +94,11 @@ public class Application {
             } else if (userInput.equals("4")){
                 File salesReport = new File("SalesReport" + LocalDateTime.now().format(DateTimeFormatter.ofPattern("MMddyyyyhmmssa")) + ".txt");
                 //File salesReport = new File("SalesReport.txt");
-                double totalSales = 0;
+                BigDecimal totalSales = BigDecimal.valueOf(0);
                 try (PrintWriter salesOutput = new PrintWriter(salesReport)) {
                     for (Product input : productList) {
                         int tempQuantity = 5 - input.getQuantity();
-                        totalSales += tempQuantity * input.getPrice();
+                        totalSales = input.getPrice().multiply(BigDecimal.valueOf(tempQuantity));
                         salesOutput.println(input.getName() + "|" + tempQuantity);
                     }
                     salesOutput.println("\n**TOTAL SALES** " + totalSales);
