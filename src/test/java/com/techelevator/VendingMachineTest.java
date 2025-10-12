@@ -6,6 +6,8 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -43,7 +45,7 @@ public class VendingMachineTest {
     }
 
     @Test
-    public void dispense_happy_path(){
+    public void dispense_happy_path() {
         List<Product> productList = new ArrayList<>();
         Product chip1 = new Product("chip1", 1.50, "A1", "Chip");
         Product chip2 = new Product("chip2", 2.50, "A2", "Chip");
@@ -54,10 +56,24 @@ public class VendingMachineTest {
         VendingMachine vm = new VendingMachine(2.00, productList);
         String accessCode = "A2";
         String actual = vm.dispense(accessCode);
-        assertEquals("chip2|2.5\nCurrent Balance: -0.5" , actual);
+        assertEquals("chip2|2.5\nCurrent Balance: -0.5", actual);
         //input.getName() + "|" + input.getPrice() + "\n" + "Current Balance: " + getBalance()
+    }
 
+    @Test
+        public void append_log_happy_path(){
+       VendingMachine vm = new VendingMachine(2.00, productList);
 
+       String message= "Cheetos";
+       Double inputMoney = 2.00;
+       Double outputMoney = 3.00;
+       String dateTimeForOutput = LocalDateTime.now().format(DateTimeFormatter.ofPattern("MM/dd/yyyy h:mm:ss a"));
+
+       String expected = dateTimeForOutput + " " + message + " " + inputMoney + " " + outputMoney;
+       String actual = vm.appendLog("Cheetos", inputMoney, outputMoney);
+
+       Assertions.assertEquals(expected, actual);
+        }
 
     }
-}
+
