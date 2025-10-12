@@ -91,7 +91,18 @@ public class Application {
             } else if (userInput.equals("3")) {
                 break;
             } else if (userInput.equals("4")){
-                File salesReport = new File();
+                File salesReport = new File("Sales Report " + LocalDateTime.now().format(DateTimeFormatter.ofPattern("MM-dd-yyyy h:mm:ss a")) + ".txt");
+                double totalSales = 0;
+                try (PrintWriter salesOutput = new PrintWriter(salesReport)) {
+                    for (Product input : productList) {
+                        int tempQuantity = 5 - input.getQuantity();
+                        totalSales += tempQuantity * input.getPrice();
+                        salesOutput.println(input.getName() + "|" + tempQuantity);
+                    }
+                    salesOutput.println("\n**TOTAL SALES**" + totalSales);
+                } catch (FileNotFoundException e) {
+                    System.out.println("Could not open file from writing.");
+                }
             } else {
                 System.out.println("Invalid input!");
             }
