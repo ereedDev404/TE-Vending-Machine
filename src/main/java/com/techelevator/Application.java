@@ -1,8 +1,9 @@
 package com.techelevator;
 
-import java.io.File;
-import java.io.FileNotFoundException;
+import java.io.*;
 import java.sql.SQLOutput;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 public class Application {
@@ -19,6 +20,7 @@ public class Application {
         VendingMachine vm = new VendingMachine(0, productList);
         System.out.println(vm.displayList());
         */
+        Application app = new Application();
 
         //get vending machine inventory
         List<Product> productList = new ArrayList<>();
@@ -60,15 +62,21 @@ public class Application {
                     String userInput2 = scanner.nextLine();
                     if (userInput2.equals("1")){
                         System.out.println("Please insert money.");
-                        vm.feedMoney(Double.parseDouble(scanner.nextLine()));
+                        double feedIn = Double.parseDouble(scanner.nextLine());
+                        vm.feedMoney(feedIn);
+                        //vm.appendLog();
                         // UPDATE LATER
                     } else if (userInput2.equals("2")){
                         String i = "";
                         do {
                             System.out.println(vm.displayList());
                             System.out.println("Please enter product code:");
-                            i = vm.dispense(scanner.nextLine());
+                            String tempCode = scanner.nextLine();
+                            i = vm.dispense(tempCode);
                             System.out.println(i);
+                            if (!(i.equals("This item is sold out!") || i.equals("This is not a valid code!"))) {
+
+                            }
                         } while (i.equals("This item is sold out!") || i.equals("This is not a valid code!"));
                     } else if (userInput2.equals("3")){
                        String change = vm.giveChange();
@@ -76,16 +84,19 @@ public class Application {
                         if (!change.equals("Balance is negative, please add more money.")){
                             break;
                         }
+                    } else {
+                        System.out.println("Invalid input!");
                     }
                 }
             } else if (userInput.equals("3")) {
                 break;
             } else if (userInput.equals("4")){
-
+                File salesReport = new File();
             } else {
                 System.out.println("Invalid input!");
             }
         }
+
 
 
 

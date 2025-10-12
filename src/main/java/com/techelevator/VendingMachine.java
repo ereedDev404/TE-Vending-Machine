@@ -1,5 +1,11 @@
 package com.techelevator;
 
+import java.io.File;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.PrintWriter;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -38,6 +44,7 @@ public class VendingMachine {
 
     public double feedMoney(double moneyInserted) {
         balance += moneyInserted;
+        appendLog("FEED MONEY:", moneyInserted, balance);
         return getBalance();
     }
 
@@ -50,6 +57,7 @@ public class VendingMachine {
                 input.decreaseQuantity();
                 balance -= input.getPrice();
                 input.dispenseMessage();
+                appendLog(input.getName() + " " + input.getAccessCode(), input.getPrice(), balance);
                 return input.getName() + "|" + input.getPrice() + "\n" + "Current Balance: " + getBalance();
             }
         }
@@ -60,6 +68,7 @@ public class VendingMachine {
         int[] output = new int[4];
         int cents = (int) (balance*100);
         if (cents > 0) {
+            appendLog("GIVE CHANGE:", balance, 0);
             output[0] = cents / 25;
             cents %= 25;
             output[1] = cents / 10;
@@ -74,6 +83,22 @@ public class VendingMachine {
             return "Balance is zero, no change is owed.";
         } else {
             return "Balance is negative, please add more money.";
+        }
+    }
+
+    public String appendLog(String message, double inputMoney, double outputMoney) {
+        File logFile = new File("Log.txt");
+        try (
+                FileOutputStream fileOutStream = new FileOutputStream(logFile, true);
+                PrintWriter logOutput = new PrintWriter(fileOutStream)
+        ) {
+            String dateTimeForOutput = LocalDateTime.now().format(DateTimeFormatter.ofPattern("MM/dd/yyyy h:mm:ss a"));
+            String output = dateTimeForOutput + " " + message + " " + inputMoney + " " + outputMoney;
+            logOutput.println(output);
+            return output;
+        } catch (IOException e) {
+            System.out.println("Could not open log file.");
+            return "Could not open log file.";
         }
     }
 }
