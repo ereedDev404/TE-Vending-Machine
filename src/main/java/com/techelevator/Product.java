@@ -11,6 +11,13 @@ public class Product {
 
     private final int STARTING_QUANTITY = 5;
 
+    /**
+     *
+     * @param name
+     * @param price
+     * @param accessCode
+     * @param type
+     */
     public Product(String name, String price, String accessCode, String type) {
         this.name = name;
         this.price = new BigDecimal(price);
@@ -43,9 +50,15 @@ public class Product {
         return price;
     }
 
+    /**
+     * DECREASE QUANTITY METHOD:
+     * decreases quantity by 1 if greater than 0
+     * @return true if quantity was decreased
+     *         false if quantity was not decreased
+     */
     public boolean decreaseQuantity(){
        boolean returnValue = true;
-        if (quantity == 0){
+        if (quantity <= 0){
             returnValue = false;
        } else {
             quantity = quantity - 1;
@@ -54,7 +67,11 @@ public class Product {
     }
 
 
-    // Method to override
+    /**
+     * DISPENSE MESSAGE METHOD:
+     * Prints a message based on type of product
+     * If type is not accounted for, prints "Enjoy"
+     */
     public void dispenseMessage() {
         if (type.equals("Chip")) {
             System.out.println("Crunch Crunch, Yum!");

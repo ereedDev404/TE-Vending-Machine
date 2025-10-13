@@ -7,24 +7,27 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.math.BigDecimal;
+import java.text.NumberFormat;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class VendingMachineTest {
 
+    static NumberFormat nF = NumberFormat.getCurrencyInstance(Locale.US);
     String balance = "0";
     List<Product> productList;
     String name = "";
-    String price = "";
+    String price = "0";
     String accessCode = "";
     String type = "";
 
     private VendingMachine sut = new VendingMachine(balance, productList);
-    //private Product sut2 = new Product(name, price, accessCode, type);
+    private Product sut2 = new Product(name, price, accessCode, type);
 
     @BeforeEach
     public void setup(){
@@ -57,7 +60,7 @@ public class VendingMachineTest {
         VendingMachine vm = new VendingMachine("2.00", productList);
         String accessCode = "A2";
         String actual = vm.dispense(accessCode);
-        assertEquals("chip2|2.5\nCurrent Balance: -0.5", actual);
+        assertEquals("chip2|$2.50\nCurrent Balance: -$0.50", actual);
         //input.getName() + "|" + input.getPrice() + "\n" + "Current Balance: " + getBalance()
     }
 
@@ -70,7 +73,7 @@ public class VendingMachineTest {
        BigDecimal outputMoney = new BigDecimal(3.00);
        String dateTimeForOutput = LocalDateTime.now().format(DateTimeFormatter.ofPattern("MM/dd/yyyy h:mm:ss a"));
 
-       String expected = dateTimeForOutput + " " + message + " " + inputMoney + " " + outputMoney;
+       String expected = dateTimeForOutput + " " + message + " " + nF.format(inputMoney) + " " + nF.format(outputMoney);
        String actual = vm.appendLog("Cheetos", inputMoney, outputMoney);
 
        Assertions.assertEquals(expected, actual);
