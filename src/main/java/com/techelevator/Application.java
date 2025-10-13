@@ -27,10 +27,6 @@ public class Application {
 
         //get vending machine inventory
         List<Product> productList = new ArrayList<>();
-        String tempAccessCode;
-        String tempName;
-        double tempPrice;
-        double tempType;
 
         File inputFile = new File("vendingmachine.csv");
         try (Scanner input = new Scanner(inputFile)) {

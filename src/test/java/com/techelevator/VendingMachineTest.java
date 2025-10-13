@@ -18,13 +18,13 @@ public class VendingMachineTest {
 
     String balance = "0";
     List<Product> productList;
-    String name;
-    String price;
-    String accessCode;
-    String type;
+    String name = "";
+    String price = "";
+    String accessCode = "";
+    String type = "";
 
     private VendingMachine sut = new VendingMachine(balance, productList);
-    private Product sut2 = new Product(name, price, accessCode, type);
+    //private Product sut2 = new Product(name, price, accessCode, type);
 
     @BeforeEach
     public void setup(){
