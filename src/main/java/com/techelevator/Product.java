@@ -9,12 +9,18 @@ public class Product {
     private int quantity;
     private String accessCode;
 
+    private final int STARTING_QUANTITY = 5;
+
     public Product(String name, String price, String accessCode, String type) {
         this.name = name;
         this.price = new BigDecimal(price);
         this.accessCode = accessCode;
         this.type = type;
-        quantity = 5;
+        quantity = STARTING_QUANTITY;
+    }
+
+    public int getSTARTING_QUANTITY() {
+        return STARTING_QUANTITY;
     }
 
     public String getType() {

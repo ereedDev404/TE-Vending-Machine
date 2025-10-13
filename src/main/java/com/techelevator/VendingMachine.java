@@ -63,16 +63,26 @@ public class VendingMachine {
     /**
      * FEED MONEY METHOD: method to add money to vending machine, log it, and output an updated balance.
      * @param moneyInserted
+     * check if moneyInserted is a positive integer
      * created a variable for the money inserted to hold as a Big Decimal.
      * added the amount inserted to the original balance.
      * logged this action in our log file using the appendLog method.
      * @return updated balance.
      */
     public BigDecimal feedMoney(String moneyInserted) {
-        BigDecimal input = new BigDecimal(moneyInserted);
-        balance = balance.add(input);
-        appendLog("FEED MONEY:", input, balance);
-        return getBalance();
+        try {
+            BigDecimal input = new BigDecimal(moneyInserted);
+            if (input.compareTo(BigDecimal.valueOf(0)) == 1) {
+                balance = balance.add(input);
+                appendLog("FEED MONEY:", input, balance);
+                return getBalance();
+            }
+            System.out.println("Invalid input, please enter a positive number.");
+            return getBalance();
+        } catch (NumberFormatException e) {
+            System.out.println("Invalid input, please enter a positive number.");
+            return getBalance();
+        }
     }
 
     /**
