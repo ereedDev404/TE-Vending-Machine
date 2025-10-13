@@ -6,6 +6,7 @@ import org.junit.jupiter.api.Assertions;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
@@ -15,10 +16,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class VendingMachineTest {
 
-    double balance = 0;
+    String balance = "0";
     List<Product> productList;
     String name;
-    double price;
+    String price;
     String accessCode;
     String type;
 
@@ -32,14 +33,14 @@ public class VendingMachineTest {
 
 @Test
     public void give_change_happy_path(){
-        VendingMachine vm = new VendingMachine(2.16, productList);
+        VendingMachine vm = new VendingMachine("2.16", productList);
     String actual = vm.giveChange();
     assertEquals("Quarters: 8|Dimes: 1|Nickels: 1|Pennies: 1", actual);
 }
 
     @Test
     public void zero_balance_give_change(){
-        VendingMachine vm = new VendingMachine(0, productList);
+        VendingMachine vm = new VendingMachine("0", productList);
         String actual = vm.giveChange();
         assertEquals("Balance is zero, no change is owed.", actual);
     }
@@ -47,13 +48,13 @@ public class VendingMachineTest {
     @Test
     public void dispense_happy_path() {
         List<Product> productList = new ArrayList<>();
-        Product chip1 = new Product("chip1", 1.50, "A1", "Chip");
-        Product chip2 = new Product("chip2", 2.50, "A2", "Chip");
-        Product chip3 = new Product("chip3", 3.50, "A3", "Chip");
+        Product chip1 = new Product("chip1", "1.50", "A1", "Chip");
+        Product chip2 = new Product("chip2", "2.50", "A2", "Chip");
+        Product chip3 = new Product("chip3", "3.50", "A3", "Chip");
         productList.add(chip1);
         productList.add(chip2);
         productList.add(chip3);
-        VendingMachine vm = new VendingMachine(2.00, productList);
+        VendingMachine vm = new VendingMachine("2.00", productList);
         String accessCode = "A2";
         String actual = vm.dispense(accessCode);
         assertEquals("chip2|2.5\nCurrent Balance: -0.5", actual);
@@ -62,11 +63,11 @@ public class VendingMachineTest {
 
     @Test
         public void append_log_happy_path(){
-       VendingMachine vm = new VendingMachine(2.00, productList);
-
+       VendingMachine vm = new VendingMachine("2.00", productList);
+        BigDecimal newBalance = new BigDecimal(balance);
        String message= "Cheetos";
-       Double inputMoney = 2.00;
-       Double outputMoney = 3.00;
+       BigDecimal inputMoney = new BigDecimal(2.00);
+       BigDecimal outputMoney = new BigDecimal(3.00);
        String dateTimeForOutput = LocalDateTime.now().format(DateTimeFormatter.ofPattern("MM/dd/yyyy h:mm:ss a"));
 
        String expected = dateTimeForOutput + " " + message + " " + inputMoney + " " + outputMoney;
