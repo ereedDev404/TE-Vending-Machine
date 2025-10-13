@@ -3,11 +3,13 @@ package com.techelevator;
 import java.io.*;
 import java.math.BigDecimal;
 import java.sql.SQLOutput;
+import java.text.NumberFormat;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.*;
 
 public class Application {
+    static NumberFormat nF = NumberFormat.getCurrencyInstance(Locale.US);
 
 	public static void main(String[] args) {
         /*
@@ -56,16 +58,15 @@ public class Application {
                 while (1 == 1){
 
                     System.out.println("Please make a selection:");
-                    System.out.println("Current Balance:" + vm.getBalance());
+                    System.out.println("Current Balance: " + nF.format(vm.getBalance()));
                     System.out.println("(1) Feed Money");
                     System.out.println("(2) Select Product");
                     System.out.println("(3) Finish Transaction");
                     String userInput2 = scanner.nextLine();
                     if (userInput2.equals("1")){
                         System.out.println("Please insert money.");
-                        double feedIn = Double.parseDouble(scanner.nextLine());
+                        String feedIn = (scanner.nextLine());
                         vm.feedMoney(feedIn);
-                        //vm.appendLog();
                         // UPDATE LATER
                     } else if (userInput2.equals("2")){
                         String i = "";
@@ -75,9 +76,6 @@ public class Application {
                             String tempCode = scanner.nextLine();
                             i = vm.dispense(tempCode);
                             System.out.println(i);
-                            if (!(i.equals("This item is sold out!") || i.equals("This is not a valid code!"))) {
-
-                            }
                         } while (i.equals("This item is sold out!") || i.equals("This is not a valid code!"));
                     } else if (userInput2.equals("3")){
                        String change = vm.giveChange();
@@ -98,10 +96,10 @@ public class Application {
                 try (PrintWriter salesOutput = new PrintWriter(salesReport)) {
                     for (Product input : productList) {
                         int tempQuantity = 5 - input.getQuantity();
-                        totalSales = input.getPrice().multiply(BigDecimal.valueOf(tempQuantity));
+                        totalSales = totalSales.add((input.getPrice()).multiply(BigDecimal.valueOf(tempQuantity)));
                         salesOutput.println(input.getName() + "|" + tempQuantity);
                     }
-                    salesOutput.println("\n**TOTAL SALES** " + totalSales);
+                    salesOutput.println("\n**TOTAL SALES** " + nF.format(totalSales));
                 } catch (FileNotFoundException e) {
                     System.out.println("Could not open file for writing.");
                 }

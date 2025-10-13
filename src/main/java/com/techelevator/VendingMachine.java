@@ -5,14 +5,17 @@ import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.PrintWriter;
 import java.math.BigDecimal;
+import java.text.NumberFormat;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class VendingMachine {
     private BigDecimal balance;
     private List<Product> productList = new ArrayList<>();
+    NumberFormat nF = NumberFormat.getCurrencyInstance(Locale.US);
 
     public VendingMachine(String balance, List<Product> productList) {
         this.balance = new BigDecimal(balance);
@@ -38,12 +41,12 @@ public class VendingMachine {
                 tempQuantity = "" + input.getQuantity();
             }
             //System.out.println(input.getAccessCode() + "|" + input.getName() + "|" + input.getPrice() + "|" + tempQuantity);
-            output += input.getAccessCode() + "|" + input.getName() + "|" + input.getPrice() + "|" + tempQuantity + "\n";
+            output += input.getAccessCode() + "|" + input.getName() + "|" + nF.format(input.getPrice()) + "|" + tempQuantity + "\n";
         }
         return output;
     }
 
-    public BigDecimal feedMoney(double moneyInserted) {
+    public BigDecimal feedMoney(String moneyInserted) {
         BigDecimal input = new BigDecimal(moneyInserted);
         balance = balance.add(input);
         appendLog("FEED MONEY:", input, balance);
@@ -60,7 +63,7 @@ public class VendingMachine {
                 balance = balance.subtract(input.getPrice());
                 input.dispenseMessage();
                 appendLog(input.getName() + " " + input.getAccessCode(), input.getPrice(), balance);
-                return input.getName() + "|" + input.getPrice() + "\n" + "Current Balance: " + getBalance();
+                return input.getName() + "|" + nF.format(input.getPrice()) + "\n" + "Current Balance: " + nF.format(getBalance());
             }
         }
         return "This is not a valid code!";
@@ -95,7 +98,7 @@ public class VendingMachine {
                 PrintWriter logOutput = new PrintWriter(fileOutStream)
         ) {
             String dateTimeForOutput = LocalDateTime.now().format(DateTimeFormatter.ofPattern("MM/dd/yyyy h:mm:ss a"));
-            String output = dateTimeForOutput + " " + message + " " + inputMoney + " " + outputMoney;
+            String output = dateTimeForOutput + " " + message + " " + nF.format(inputMoney) + " " + nF.format(outputMoney);
             logOutput.println(output);
             return output;
         } catch (IOException e) {
