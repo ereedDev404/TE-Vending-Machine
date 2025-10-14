@@ -75,7 +75,7 @@ public class Product {
     public void dispenseMessage() {
         if (type.equals("Chip")) {
             System.out.println("Crunch Crunch, Yum!");
-        } else if (type.equals("Beverage")) {
+        } else if (type.equals("Drink")) {
             System.out.println("Glug Glug, Yum!");
         } else if (type.equals("Candy")) {
             System.out.println("Munch Munch, Yum!");
